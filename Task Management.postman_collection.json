@@ -1,0 +1,346 @@
+{
+	"info": {
+		"_postman_id": "e2ab5405-6a2c-4bcd-bb1d-0b4b389e441f",
+		"name": "Task Management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "25294112"
+	},
+	"item": [
+		{
+			"name": "Teams",
+			"item": [
+				{
+					"name": "Create Team",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Team 2\",\n    \"description\": \"Team 2 Description\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/teams"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Teams",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseURL}}/teams"
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Team",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/teams/:teamId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"teams",
+								":teamId"
+							],
+							"variable": [
+								{
+									"key": "teamId",
+									"value": "69137b1c249942cb5be2318e"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Team Member",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Team Member 1\",\n    \"email\": \"teammember1@gmail.com\",\n    \"role\": \"IC\",\n    \"teamId\": null\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/team-members"
+					},
+					"response": []
+				},
+				{
+					"name": "Add Member To Team",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/teams/:teamId/members/:memberId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"teams",
+								":teamId",
+								"members",
+								":memberId"
+							],
+							"variable": [
+								{
+									"key": "teamId",
+									"value": "69137b1c249942cb5be2318e"
+								},
+								{
+									"key": "memberId",
+									"value": "69137f03dddd417f69832fbb"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Team Members",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/teams/:teamId/members",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"teams",
+								":teamId",
+								"members"
+							],
+							"variable": [
+								{
+									"key": "teamId",
+									"value": "69137b1c249942cb5be2318e"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tasks",
+			"item": [
+				{
+					"name": "Create Tasks",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"summary\": \"Task 1\",\n    \"description\": \"Task 1 Description\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/tasks"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseURL}}/tasks"
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Task",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/tasks/:taskId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"tasks",
+								":taskId"
+							],
+							"variable": [
+								{
+									"key": "taskId",
+									"value": "6913812aea5f24f2ff98e06d"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Task",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"summary\": \"Task 1\",\n    \"description\": \"Task 1 Description\",\n    \"dueDate\": \"2025-12-31T23:59:59.000Z\",\n    \"assigneeId\": \"69137f03dddd417f69832fbb\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/tasks/:taskId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"tasks",
+								":taskId"
+							],
+							"variable": [
+								{
+									"key": "taskId",
+									"value": "6913847d7967f833ea047160"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a Task",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/tasks/:taskId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"tasks",
+								":taskId"
+							],
+							"variable": [
+								{
+									"key": "taskId",
+									"value": "6913812aea5f24f2ff98e06d"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Tasks Of A Team",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/tasks/team/:teamId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"tasks",
+								"team",
+								":teamId"
+							],
+							"variable": [
+								{
+									"key": "teamId",
+									"value": "69137b1c249942cb5be2318e"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Tasks Of A Team Member",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/tasks/member/:memberId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"tasks",
+								"member",
+								":memberId"
+							],
+							"variable": [
+								{
+									"key": "memberId",
+									"value": "69137f03dddd417f69832fbb"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "jwt",
+		"jwt": {
+			"algorithm": "HS256",
+			"secret": "12345678",
+			"isSecretBase64Encoded": false,
+			"payload": "{}",
+			"addTokenTo": "header",
+			"headerPrefix": "Bearer",
+			"queryParamKey": "token",
+			"header": "{}"
+		}
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
